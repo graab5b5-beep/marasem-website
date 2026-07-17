@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراسيم | تسجيل حساب جديد</title>
+    <style>
+        /* إعدادات الخطوط والألوان العامة للموقع الفخم */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0f19; /* كحلي داكن ملكي */
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        /* حاوية التسجيل الرئيسية */
+        .register-container {
+            background-color: #111827; /* رمادي داكن مائل للكحلي */
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(226, 176, 71, 0.3); /* إطار ذهبي خفيف */
+            text-align: center;
+            box-sizing: border-box;
+        }
+        
+        /* الشعار الفاخر "مراسيم" بالتطريز الذهبي */
+        .logo-box {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* التاج والدرع الفاخر */
+        .royal-crest {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1e293b 40%, #0f172a 100%);
+            border: 2px solid #e2b047; /* اللون الذهبي الخاص بمراسيم */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(226, 176, 71, 0.4);
+            margin-bottom: 12px;
+            position: relative;
+        }
+        
+        /* رسم تاج ذهبي مصغر بـ CSS نقي */
+        .crest-crown {
+            width: 24px;
+            height: 14px;
+            background-color: #e2b047;
+            clip-path: polygon(0% 100%, 0% 20%, 25% 60%, 50% 0%, 75% 60%, 100% 20%, 100% 100%);
+            margin-bottom: 4px;
+        }
+        
+        /* نجمة ذهبية صغيرة أسفل التاج */
+        .crest-star {
+            width: 6px;
+            height: 6px;
+            background-color: #ffffff;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .logo-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #e2b047;
+            margin: 0;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .logo-sub {
+            font-size: 10px;
+            color: #94a3b8;
+            letter-spacing: 3px;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* الحقول الإدخالية */
+        .input-group {
+            margin-bottom: 18px;
+            text-align: right;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #374151;
+            background-color: #1f2937;
+            color: #ffffff;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            border-color: #e2b047;
+            background-color: #111827;
+            box-shadow: 0 0 8px rgba(226, 176, 71, 0.25);
+            outline: none;
+        }
+
+        /* الكروت التفاعلية لاختيار نوع الحساب */
+        .selector-label {
+            display: block;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .choice-card {
+            flex: 1;
+            background-color: #1f2937;
+            border: 2px solid #374151;
+            border-radius: 16px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            user-select: none;
+        }
+
+        /* أيقونات هندسية مميزة بدون الحاجة لإنترنت */
+        .card-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #94a3b8;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+        }
+
+        /* أيقونة قلب لكارت العميل */
+        .icon-heart {
+            clip-path: polygon(50% 15%, 65% 0%, 85% 0%, 100% 20%, 100% 45%, 50% 95%, 0% 45%, 0% 20%, 15% 0%, 35% 0%);
+        }
+
+        /* أيقونة حقيبة لكارت المزود */
+        .icon-briefcase {
+            clip-path: polygon(25% 0%, 75% 0%, 75% 20%, 100% 20%, 100% 100%, 0% 100%, 0% 20%, 25% 20%);
+        }
+
+        .choice-card .card-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #cbd5e1;
+        }
+
+        /* الكارت النشط عند اختياره */
+        .choice-card.active {
+            border-color: #e2b047;
+            background-color: rgba(226, 176, 71, 0.08);
+            box-shadow: 0 0 12px rgba(226, 176, 71, 0.2);
+            transform: scale(1.02);
+        }
+
+        .choice-card.active .card-icon {
+            background-color: #e2b047;
+        }
+
+        .choice-card.active .card-title {
+            color: #e2b047;
+        }
+
+        /* حقل مخفي لحفظ القيمة لقاعدة البيانات */
+        #account_type {
+            display: none;
+        }
+
+        /* زر الإرسال الذهبي المتدرج */
+        .btn-gold {
+            background: linear-gradient(135deg, #e2b047 0%, #b8860b 100%);
+            color: #0b0f19;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(226, 176, 71, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(226, 176, 71, 0.5);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* أسفل الحاوية */
+        .footer-text {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .footer-text a {
+            color: #e2b047;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        
+        <!-- الهوية الفخمة والتاج الملكي لمراسيم -->
+        <div class="logo-box">
+            <div class="royal-crest">
+                <div class="crest-crown"></div>
+                <div class="crest-star"></div>
+            </div>
+            <h1 class="logo-title">مَراسِيم</h1>
+            <div class="logo-sub">تنظيم • حجز • فخامة</div>
+        </div>
+
+        <div class="subtitle">أنشئ حسابك الآن لتنظيم مناسبتك بلمسة ملوكية ساحرة</div>
+
+        <!-- الفورم مجهز بالكامل للربط بقاعدة البيانات مع إطار عمل Django في بايثون -->
+        <form id="registrationForm" method="POST" action="">
+            
+            <!-- حقل الاسم (مضاف له name للـ Backend) -->
+            <div class="input-group">
+                <label>الاسم الكامل</label>
+                <input type="text" name="username" placeholder="أدخل اسمك الثلاثي" required>
+            </div>
+            
+            <!-- حقل الهاتف (مضاف له name للـ Backend) -->
+            <div class="input-group">
+                <label>رقم الهاتف (الواتساب)</label>
+                <input type="tel" name="phone_number" placeholder="777XXXXXX" required>
+            </div>
+
+            <!-- الاختيار التفاعلي الفاخر (بديل القائمة المنسدلة) -->
+            <div class="input-group">
+                <span class="selector-label">نوع الحساب الجديد</span>
+                <div class="cards-container">
+                    
+                    <!-- كارت صاحب المناسبة (نشط تلقائياً) -->
+                    <div class="choice-card active" id="clientCard" onclick="setAccountType('client')">
+                        <div class="card-icon icon-heart"></div>
+                        <span class="card-title">صاحب مناسبة</span>
+                    </div>
+                    
+                    <!-- كارت مزود الخدمة -->
+                    <div class="choice-card" id="vendorCard" onclick="setAccountType('vendor')">
+                        <div class="card-icon icon-briefcase"></div>
+                        <span class="card-title">مزود خدمة</span>
+                    </div>
+                    
+                </div>
+                <!-- الحقل المخفي الفعلي الذي يستقبل القيمة لإرسالها للبايثون بقيمة name="account_type" -->
+                <input type="hidden" id="account_type" name="account_type" value="client">
+            </div>
+
+            <!-- حقل كلمة المرور (مضاف له name للـ Backend) -->
+            <div class="input-group">
+                <label>كلمة المرور</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <!-- زر التسجيل الفخم -->
+            <button type="submit" class="btn-gold">إنشاء الحساب الفاخر</button>
+        </form>
+
+        <div class="footer-text">
+            لديك حساب بالفعل؟ <a href="#">تسجيل الدخول من هنا</a>
+        </div>
+    </div>
+
+    <!-- كود التحكم التفاعلي محلياً -->
+    <script>
+        function setAccountType(type) {
+            const clientCard = document.getElementById('clientCard');
+            const vendorCard = document.getElementById('vendorCard');
+            const hiddenInput = document.getElementById('account_type');
+
+            if (type === 'client') {
+                clientCard.classList.add('active');
+                vendorCard.classList.remove('active');
+                hiddenInput.value = 'client';
+            } else {
+                vendorCard.classList.add('active');
+                clientCard.classList.remove('active');
+                hiddenInput.value = 'vendor';
+            }
+        }
+    </script>
+</body>
+</html>
